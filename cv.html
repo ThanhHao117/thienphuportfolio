@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Phạm Quang Thiên Phú</title>
+    <!-- Thêm phông chữ (cùng loại với portfolio) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Icon từ Font Awesome (miễn phí) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* CSS cho CV */
+        :root {
+            /* Màu sắc đồng bộ với portfolio */
+            --lotus-pink-light: #fbe6ec;
+            --lotus-pink-medium: #e7a8b8;
+            --lotus-green-medium: #80cbc4;
+            --lotus-green-dark: #2c6e49;
+            --text-dark: #333;
+            --bg-body: #fdfdfd;
+            --bg-sidebar: #fff9fb; /* Nền hồng rất nhạt cho sidebar */
+            --bg-main: #ffffff;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: var(--bg-main);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            display: flex;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* --- Cột bên trái (Sidebar) --- */
+        .sidebar {
+            width: 35%;
+            background-color: var(--bg-sidebar);
+            padding: 40px 30px;
+            color: #444;
+        }
+
+        .avatar-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--lotus-pink-medium);
+        }
+
+        .sidebar h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--lotus-green-dark);
+            border-bottom: 2px solid var(--lotus-green-medium);
+            padding-bottom: 10px;
+            margin-top: 30px;
+            font-size: 1.3rem;
+        }
+
+        .contact-info p, .personal-info p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .contact-info i, .personal-info i {
+            color: var(--lotus-green-dark);
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .contact-info a {
+            color: #444;
+            text-decoration: none;
+        }
+        .contact-info a:hover {
+            color: var(--lotus-pink-medium);
+        }
+        
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            font-size: 0.9rem;
+        }
+        .sidebar li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+        .sidebar li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--lotus-pink-medium);
+            font-weight: bold;
+        }
+
+
+        /* --- Cột bên phải (Nội dung chính) --- */
+        .main-content {
+            width: 65%;
+            padding: 40px;
+        }
+
+        .header {
+            text-align: left;
+            padding-bottom: 30px;
+            border-bottom: 3px solid var(--lotus-pink-light);
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--lotus-green-dark);
+            font-size: 2.8rem;
+            margin: 0;
+        }
+
+        .header h2 {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 400;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: #555;
+            margin: 5px 0 0 0;
+        }
+
+        .main-content h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--lotus-green-dark);
+            border-bottom: 2px solid var(--lotus-green-medium);
+            padding-bottom: 10px;
+            margin-top: 30px;
+            font-size: 1.6rem;
+        }
+
+        .section-item {
+            margin-bottom: 25px;
+        }
+
+        .section-item h4 {
+            font-family: 'Roboto', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin: 0 0 5px 0;
+            color: #333;
+        }
+        .section-item p {
+            margin: 0 0 10px 0;
+            font-size: 0.95rem;
+            color: #666;
+        }
+        .section-item .date-location {
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--lotus-pink-medium);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .skills-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .skills-list li {
+            background-color: var(--lotus-pink-light);
+            color: #333;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .achievements img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Responsive cho CV */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                margin: 0;
+                border-radius: 0;
+            }
+            .sidebar, .main-content {
+                width: 100%;
+                padding: 30px 20px;
+                box-sizing: border-box; /* Đảm bảo padding không làm vỡ layout */
+            }
+            .header h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- === CỘT BÊN TRÁI === -->
+        <aside class="sidebar">
+            <div class="avatar-container">
+                <img src="image/avarta.jpg" alt="Ảnh đại diện Phạm Quang Thiên Phú" class="avatar">
+            </div>
+
+            <!-- THÔNG TIN CÁ NHÂN -->
+            <h3>Thông Tin Cá Nhân</h3>
+            <div class="personal-info">
+                <p><i class="fas fa-calendar-alt"></i> 03/01/2006</p>
+                <p><i class="fas fa-map-marker-alt"></i> Bình Dương</p>
+                <p><i class="fas fa-home"></i> 40/1C Đồng An 2, Bình Hoà, Tp Thuận An, Bình Dương</p>
+            </div>
+
+            <!-- THÔNG TIN LIÊN HỆ -->
+            <h3>Thông Tin Liên Hệ</h3>
+            <div class="contact-info">
+                <p><i class="fas fa-phone"></i> <a href="tel:0968206484">0968206484</a></p>
+                <p><i class="fas fa-envelope"></i> <a href="mailto:24050113@student.bdu.edu.vn">24050113@student.bdu.edu.vn</a></p>
+                <p><i class="fab fa-github"></i> <a href="https://github.com/your-github-profile" target="_blank">github.com/thienphu</a></p>
+                <p><i class="fab fa-facebook"></i> <a href="https://facebook.com/pham.quang.thien.phu" target="_blank">pham.quang.thien.phu</a></p>
+                <p><i class="fab fa-instagram"></i> <a href="https://www.instagram.com/thienphu" target="_blank">@thien phu</a></p>
+            </div>
+
+            <!-- KỸ NĂNG MỀM -->
+            <h3>Kỹ Năng Mềm</h3>
+            <ul>
+                <li>Giải quyết vấn đề</li>
+                <li>Làm việc nhóm hiệu quả</li>
+                <li>Tư duy phản biện</li>
+                <li>Khả năng tự học</li>
+                <li>Giao tiếp và trình bày</li>
+            </ul>
+
+            <!-- SỞ THÍCH -->
+            <h3>Sở Thích</h3>
+            <ul>
+                <li>Chơi game (TFT, Liên Quân, Liên Minh)</li>
+                <li>Làm việc nhà</li>
+            </ul>
+        </aside>
+
+        <!-- === CỘT BÊN PHẢI === -->
+        <main class="main-content">
+            <!-- HEADER -->
+            <header class="header">
+                <h1>Phạm Quang Thiên Phú</h1>
+                <h2>Sinh viên Công nghệ Thông tin | Lập trình viên Web</h2>
+            </header>
+
+            <!-- MỤC TIÊU NGHỀ NGHIỆP -->
+            <section class="section">
+                <h3>Mục Tiêu Nghề Nghiệp</h3>
+                <p>
+                    Là sinh viên năm 2024 - 2028 ngành Công nghệ thông tin, tôi mong muốn được áp dụng kiến thức về HTML, CSS, JavaScript vào các dự án thực tế. Tôi đang tìm kiếm một cơ hội thực tập/làm việc bán thời gian để học hỏi kinh nghiệm, phát triển kỹ năng lập trình và đóng góp vào sự thành công của công ty.
+                </p>
+            </section>
+
+            <!-- HỌC VẤN -->
+            <section class="section">
+                <h3>Học Vấn</h3>
+                <div class="section-item">
+                    <h4>Trường Đại học Bình Dương</h4>
+                    <p class="date-location">2024 - Nay</p>
+                    <p>
+                        <strong>Ngành:</strong> Công nghệ Thông tin<br>
+                        <strong>MSSV:</strong> 24050113
+                    </p>
+                </div>
+            </section>
+
+            <!-- KỸ NĂNG CHUYÊN MÔN -->
+            <section class="section">
+                <h3>Kỹ Năng Chuyên Môn</h3>
+                <h4>Ngôn Ngữ & Framework</h4>
+                <ul class="skills-list">
+                    <li><i class="fab fa-html5"></i> HTML5</li>
+                    <li><i class="fab fa-css3-alt"></i> CSS3</li>
+                    <li><i class="fab fa-js-square"></i> JavaScript (ES6+)</li>
+                    <li><i class="fab fa-react"></i> ReactJS</li>
+                    <li><i class="fab fa-python"></i> Python</li>
+                    <li><i class="fas fa-database"></i> SQL</li>
+                </ul>
+                
+                <h4 style="margin-top: 20px;">Công Cụ & Nền Tảng</h4>
+                <ul class="skills-list">
+                    <li><i class="fab fa-github"></i> Git & GitHub</li>
+                    <li><i class="fas fa-code"></i> Visual Studio Code</li>
+                </ul>
+            </section>
+
+            <!-- DỰ ÁN TIÊU BIỂU -->
+            <section class="section">
+                <h3>Dự Án Tiêu Biểu</h3>
+                <div class="section-item">
+                    <h4>Hệ Thống Quản Lý Thư Viện Trực Tuyến</h4>
+                    <p>Dự án cá nhân phát triển hệ thống quản lý mượn/trả sách. Công nghệ sử dụng: Python (Flask) và SQLite. Chịu trách nhiệm toàn bộ quá trình phát triển.</p>
+                </div>
+                <div class="section-item">
+                    <h4>Ứng Dụng Đặt Hàng Cafe (Mobile-First)</h4>
+                    <p>Xây dựng giao diện ứng dụng đặt hàng cafe, tập trung vào thiết kế responsive và trải nghiệm người dùng trên di động. Công nghệ: HTML, CSS (Flexbox/Grid) và JavaScript.</p>
+                </div>
+            </section>
+
+            <!-- THÀNH TÍCH -->
+            <section class="section">
+                <h3>Thành Tích</h3>
+                <div class="section-item achievements">
+                    <!-- ĐÃ CẬP NHẬT -->
+                    <p>
+                        <strong>Tích cực trong công tác rèn luyện</strong><br>
+                        Năm học 2024 - 2025
+                    </p>
+                    <img src="image/giaykhen.jpg" alt="Ảnh giấy khen thành tích">
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
+
+

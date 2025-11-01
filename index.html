@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Phạm Quang Thiên Phú</title>
+    <!-- Thêm phông chữ đẹp --><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Icon từ Font Awesome (miễn phí) --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* CSS Chủ Đề Hoa Sen */
+        :root {
+            --lotus-pink-light: #fbe6ec; /* Hồng sen nhạt (nền) */
+            --lotus-pink-medium: #e7a8b8; /* Hồng sen vừa (nút, điểm nhấn) */
+            --lotus-pink-darker: #f8dce4; /* Hồng đậm hơn cho phần Contact */
+            --lotus-pink-gradient-start: #fceef2; /* Hồng gradient */
+            --lotus-green-light: #e0f2f1; /* Xanh ngọc rất nhạt */
+            --lotus-green-medium: #80cbc4; /* Xanh ngọc vừa (viền, icon) */
+            --lotus-green-dark: #2c6e49;  /* Xanh lá đậm của lá sen (tiêu đề) */
+            --text-dark: #333;
+            --text-light: #fff;
+            
+            /* === THAY ĐỔI MÀU NỀN === */
+            --bg-body: #fff9fb; /* Nền tổng thể đổi thành HỒNG RẤT NHẠT (thay vì trắng) */
+            --bg-card: #ffffff; /* Nền của các thẻ card (vẫn giữ trắng để nổi bật) */
+        }
+
+        /* === HIỆU ỨNG MỚI: CUỘN MƯỢT === */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            /* Dùng font Roboto cho văn bản thường */
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-body); /* NỀN MỚI */
+            color: var(--text-dark);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- Global Styles (Kiểu dáng chung) --- */
+        h1, h2, h3 {
+            /* Dùng font Playfair Display cho tiêu đề để tạo sự thanh lịch */
+            font-family: 'Playfair Display', serif;
+            color: var(--lotus-green-dark);
+        }
+
+        /* --- Header & Navigation (Đầu trang & Thanh điều hướng) --- */
+        header {
+            background-color: var(--bg-card);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 25px;
+            min-height: 60px;
+        }
+
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            /* Dùng font Playfair cho logo */
+            font-family: 'Playfair Display', serif;
+            color: var(--lotus-green-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Thêm icon hoa sen đơn giản bằng text */
+        .nav-logo::before {
+            content: '🪷'; 
+            margin-right: 8px;
+            font-size: 1.5em;
+            color: var(--lotus-pink-medium);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav li {
+            margin-left: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 20px 0;
+            display: block;
+            position: relative;
+            transition: color 0.3s ease-in-out;
+        }
+
+        /* Hiệu ứng gạch chân khi hover */
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            display: block;
+            margin-top: 5px;
+            right: 0;
+            background: var(--lotus-pink-medium);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--lotus-pink-medium);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+            left: 0;
+            background-color: var(--lotus-pink-medium);
+        }
+
+        /* === THÊM MỚI: CSS cho nhóm nút ở Hero === */
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap; /* Cho phép xuống hàng trên di động */
+            margin-top: 25px;
+        }
+
+        /* --- Sections (Các phần nội dung) --- */
+        main {
+            padding-top: 60px; /* Bù cho header cố định */
+        }
+        
+        section {
+            padding: 100px 25px;
+            max-width: 1200px;
+            margin: auto;
+            text-align: center;
+        }
+
+        section h2 {
+            font-size: 3rem;
+            color: var(--lotus-green-dark);
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Đường gạch chân trang trí cho tiêu đề section */
+        section h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -15px;
+            width: 80px;
+            height: 4px;
+            background-color: var(--lotus-pink-medium);
+            border-radius: 2px;
+        }
+
+        /* --- Hero Section (Phần Giới thiệu đầu trang) --- */
+        #hero {
+            /* === THAY ĐỔI MÀU NỀN === */
+            background: linear-gradient(135deg, var(--lotus-pink-gradient-start) 0%, var(--lotus-pink-light) 100%);
+            
+            background-size: cover;
+            background-position: center;
+            color: var(--text-dark); /* Đổi màu chữ nếu ảnh nền tối */
+            padding: 150px 25px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Lớp phủ mờ (nếu dùng ảnh nền) */
+        /*
+        #hero::before { 
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.3); 
+            z-index: 1;
+        }
+        */
+
+        #hero > * { /* Đảm bảo nội dung nằm trên lớp phủ */
+            position: relative;
+            z-index: 2;
+        }
+
+        #hero h1 {
+            font-size: 4.5rem;
+            color: var(--lotus-green-dark); 
+            margin: 0 0 15px 0;
+        }
+
+        #hero p {
+            font-size: 1.6rem;
+            font-style: italic;
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--lotus-pink-medium);
+            color: var(--text-dark);
+            padding: 15px 35px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            /* margin-top: 25px; Đã chuyển lên .hero-buttons */
+            transition: transform 0.3s ease-out, background-color 0.3s ease-out;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .cta-button:hover {
+            background-color: #d18fa0; /* Màu hồng sen đậm hơn */
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        /* --- About Section (Phần Giới thiệu bản thân) --- */
+        /* === THAY ĐỔI MÀU NỀN === */
+        #about {
+            background-color: var(--bg-card); /* Giữ phần này màu trắng để nổi bật */
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+        #about img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            /* Viền ảnh màu xanh ngọc */
+            border: 6px solid var(--lotus-green-medium);
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        #about h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        #about p {
+            font-size: 1.15rem;
+            text-align: left; 
+            max-width: 900px; 
+            margin: auto;
+            color: #555;
+        }
+
+        /* --- Skills & Projects (Kỹ năng & Dự án - Dạng thẻ) --- */
+        /* Phần này sẽ có nền hồng của body */
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background-color: var(--bg-card); /* Thẻ card MÀU TRẮNG */
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            padding: 30px;
+            width: 320px;
+            text-align: left;
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+            /* Viền trên thẻ màu xanh ngọc */
+            border-top: 5px solid var(--lotus-green-medium);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: var(--lotus-green-dark);
+            margin-top: 15px;
+            font-size: 1.8rem;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .card li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+            color: #666;
+            font-size: 1.05rem;
+        }
+
+        /* Dấu chấm đầu dòng màu hồng sen (CHỈ ÁP DỤNG cho li KHÔNG có class hobby-item) */
+        .card li:not(.hobby-item)::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--lotus-pink-medium);
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        /* Thẻ sở thích (và thẻ kỹ năng đã được cập nhật) */
+        .hobby-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .hobby-item:hover {
+            color: var(--lotus-pink-medium);
+        }
+
+        .hobby-item i {
+            margin-right: 15px;
+            color: var(--lotus-green-dark);
+            font-size: 1.5em;
+        }
+
+        /* Thẻ dự án có viền trên màu hồng sen */
+        #projects .card {
+            border-top: 5px solid var(--lotus-pink-medium);
+            display: flex; /* Dùng flexbox để căn chỉnh nội dung */
+            flex-direction: column; /* Sắp xếp các mục theo chiều dọc */
+            justify-content: space-between; /* Đẩy nút Demo xuống cuối */
+        }
+
+        #projects .card p {
+            font-size: 1.05rem;
+            color: #777;
+            margin-bottom: 25px;
+            flex-grow: 1; /* Cho phép đoạn văn mở rộng để đẩy nút xuống */
+        }
+
+        #projects .card img {
+            width: 100%;
+            height: auto; /* Chiều cao tự động */
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Khung ảnh dọc */
+        #projects .card.vertical-img img {
+            aspect-ratio: 3 / 4; /* Tỷ lệ khung hình dọc */
+            max-height: 300px; /* Giới hạn chiều cao */
+        }
+
+        /* Khung ảnh ngang */
+        #projects .card.horizontal-img img {
+            aspect-ratio: 16 / 9; /* Tỷ lệ khung hình ngang */
+            max-height: 200px; /* Giới hạn chiều cao */
+        }
+        
+        /* --- Achievements Section (Thành Tích) --- */
+        /* Phần này sẽ có nền hồng của body */
+        #achievements .card img {
+            width: 100%;
+            height: auto;
+            object-fit: contain; /* Giữ nguyên tỷ lệ, vừa khung */
+            border-radius: 8px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* --- Contact (Phần Liên hệ) --- */
+        #contact {
+            /* === THAY ĐỔI MÀU NỀN === */
+            background-color: var(--lotus-pink-darker); /* Nền hồng đậm hơn 1 chút */
+            padding: 100px 25px;
+        }
+        #contact h2 {
+            color: var(--lotus-green-dark);
+        }
+        #contact p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #444;
+        }
+        #contact .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            font-size: 1.15rem;
+            color: var(--text-dark);
+        }
+        /* Icon liên hệ */
+        .contact-item svg {
+            margin-right: 15px;
+            color: var(--lotus-green-dark);
+            font-size: 1.8em;
+        }
+        /* Thêm CSS cho icon Font Awesome (fb, zalo, ig) */
+        .contact-item i {
+            margin-right: 15px;
+            color: var(--lotus-green-dark);
+            font-size: 1.8em;
+            width: 1.25em; /* Căn chỉnh chiều rộng cho đều */
+            text-align: center;
+        }
+        .contact-item a {
+            color: var(--lotus-green-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .contact-item a:hover {
+            color: var(--lotus-pink-medium);
+        }
+
+        /* --- Footer (Chân trang) --- */
+        footer {
+            background-color: var(--lotus-green-dark);
+            color: var(--lotus-green-light);
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.95rem;
+        }
+        footer a {
+            color: var(--lotus-pink-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        footer a:hover {
+            color: var(--lotus-pink-medium);
+        }
+
+        /* --- Responsive Design (Thiết kế cho di động) --- */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 15px 20px;
+            }
+            .nav-logo {
+                margin-bottom: 15px;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav li {
+                margin: 0 10px 10px 10px;
+            }
+            nav a {
+                padding: 10px 0;
+            }
+            nav a:hover::after, nav a::after {
+                display: none; /* Ẩn gạch chân trên di động */
+            }
+            #hero h1 {
+                font-size: 3rem;
+            }
+            #hero p {
+                font-size: 1.2rem;
+            }
+            section h2 {
+                font-size: 2.2rem;
+            }
+            .card {
+                width: 90%;
+            }
+            .contact-info {
+                flex-direction: column;
+            }
+            .contact-item {
+                justify-content: center;
+            }
+        }
+
+        /* === HIỆU ỨNG MỚI: "WOW" KHI CUỘN TRANG === */
+
+        /* Lớp này ẩn các phần tử đi ban đầu */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, transform; /* Tối ưu hóa hiệu suất */
+        }
+
+        /* Lớp này được JS thêm vào khi phần tử lọt vào màn hình */
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Thêm hiệu ứng trễ cho các thẻ card để chúng xuất hiện lần lượt */
+        .card-container .card:nth-child(1) { transition-delay: 0.1s; }
+        .card-container .card:nth-child(2) { transition-delay: 0.2s; }
+        .card-container .card:nth-child(3) { transition-delay: 0.3s; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header --><header>
+        <nav>
+            <a href="#hero" class="nav-logo">Phạm Quang Thiên Phú</a>
+            <ul>
+                <li><a href="#about">Giới Thiệu</a></li>
+                <li><a href="#skills">Năng Lực</a></li>
+                <li><a href="#projects">Dự Án</a></li>
+                <li><a href="#achievements">Thành Tích</a></li>
+                <li><a href="#contact">Liên Hệ</a></li>
+                <!-- === THÊM MỚI: Nút xem CV === -->
+                <li><a href="cv.html" target="_blank" style="font-weight: 700; color: var(--lotus-pink-medium);">Xem CV</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Phần 1: Hero --><section id="hero">
+            <!-- Thêm class animate-on-scroll cho các mục con -->
+            <h1 class="animate-on-scroll">Phạm Quang Thiên Phú</h1>
+            <p class="animate-on-scroll" style="transition-delay: 0.1s;">Sinh viên Công nghệ Thông tin | Trường Đại học Bình Dương | MSSV: 24050113</p>
+            <p class="animate-on-scroll" style="transition-delay: 0.2s;">"Biến ý tưởng thành những dòng mã sạch và hiệu quả."</p>
+            
+            <!-- === THAY ĐỔI: Thêm nhóm nút và nút CV === -->
+            <div class="hero-buttons">
+                <a href="cv.html" target="_blank" class="cta-button animate-on-scroll" style="transition-delay: 0.3s; background-color: var(--lotus-green-medium); color: white;">Xem CV Của Tôi</a>
+                <a href="#contact" class="cta-button animate-on-scroll" style="transition-delay: 0.4s;">Kết nối với tôi</a>
+            </div>
+        </section>
+
+        <!-- Phần 2: Giới Thiệu --><section id="about">
+            <h2 class="animate-on-scroll">Giới Thiệu</h2>
+            <img src="image/avarta.jpg" alt="Ảnh đại diện Phạm Quang Thiên Phú" class="animate-on-scroll">
+            <h3 class="animate-on-scroll" style="transition-delay: 0.1s;">Chào bạn!</h3>
+            <p class="animate-on-scroll" style="transition-delay: 0.2s;">
+                Tôi là Phạm Quang Thiên Phú, sinh viên ngành Công nghệ Thông tin tại Trường Đại học Bình Dương (MSSV: 24050113). Sinh ngày 03.01.2006 tại Bình Dương, tôi hiện đang sinh sống tại 40/1C Đồng An 2, Bình Hoà, Tp Thuận An.
+            </p>
+            <p class="animate-on-scroll" style="transition-delay: 0.3s;">
+                Với niềm đam mê sâu sắc dành cho lập trình, tôi luôn tìm kiếm cơ hội học hỏi và áp dụng kiến thức vào dự án thực tế. Ngoài ra, tôi cũng là người thích chơi game (TFT, Liên Quân, Liên Minh) và chăm chỉ làm việc nhà.
+            </p>
+        </section>
+
+        <!-- Phần 3: Kỹ Năng --><section id="skills">
+            <h2 class="animate-on-scroll">Năng Lực & Kỹ Năng</h2>
+            <div class="card-container">
+                <!-- Thẻ Kỹ Năng Lập Trình --><div class="card animate-on-scroll">
+                    <h3>Kỹ Năng Lập Trình</h3>
+                    <ul>
+                        <!-- ĐÃ CẬP NHẬT THEO YÊU CẦU -->
+                        <li class="hobby-item">
+                            <i class="fab fa-html5" style="color: #e34c26;"></i> HTML5
+                        </li>
+                        <li class="hobby-item">
+                            <i class="fab fa-css3-alt" style="color: #264de4;"></i> CSS3
+                        </li>
+                        <li class="hobby-item">
+                            <i class="fab fa-js-square" style="color: #f0db4f;"></i> JavaScript (ES6+)
+                        </li>
+                        <li class="hobby-item">
+                            <i class="fab fa-react" style="color: #61DAFB;"></i> ReactJS
+                        </li>
+                        <li class="hobby-item">
+                            <i class="fab fa-python" style="color: #3776AB;"></i> Python
+                        </li>
+                        <li class="hobby-item">
+                            <i class="fas fa-database" style="color: #00758F;"></i> SQL
+                        </li>
+                    </ul>
+                </div>
+                <!-- Thẻ Công Cụ & Nền Tảng --><div class="card animate-on-scroll">
+                    <h3>Công Cụ & Nền Tảng</h3>
+                    <ul>
+                        <!-- ĐÃ CẬP NHẬT THEO YÊU CẦU -->
+                        <li class="hobby-item">
+                            <i class="fab fa-github"></i> Git & GitHub
+                        </li>
+                        <li class="hobby-item">
+                            <i class="fas fa-code"></i> Visual Studio Code
+                        </li>
+                    </ul>
+                </div>
+                <!-- Thẻ Sở Thích --><div class="card animate-on-scroll">
+                    <h3>Sở Thích</h3>
+                    <ul>
+                        <li class="hobby-item" onclick="alert('Thích chơi game TFT để rèn luyện tư duy chiến thuật và khả năng thích nghi.');">
+                            <i class="fas fa-gamepad"></i> Chơi game TFT
+                        </li>
+                        <li class="hobby-item" onclick="alert('Thích chơi Liên Quân để nâng cao tinh thần đồng đội và kỹ năng phản xạ.');">
+                            <i class="fas fa-mobile-alt"></i> Chơi game Liên Quân
+                        </li>
+                        <li class="hobby-item" onclick="alert('Thích chơi Liên Minh để trải nghiệm chiến lược đồng đội và cạnh tranh.');">
+                            <i class="fas fa-desktop"></i> Chơi game Liên Minh
+                        </li>
+                        <li class="hobby-item" onclick="alert('Thích làm việc nhà để giữ không gian sống gọn gàng và thư giãn đầu óc.');">
+                            <i class="fas fa-house-cleaning"></i> Làm việc nhà
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phần 4: Dự Án --><section id="projects">
+            <h2 class="animate-on-scroll">Dự Án Tiêu Biểu</h2>
+            <div class="card-container">
+                <!-- Dự Án 1 --><div class="card vertical-img animate-on-scroll">
+                    <h3>Hệ Thống Quản Lý Thư Viện Trực Tuyến</h3>
+                    <img src="image/duan1.jpg" alt="Ảnh dự án 1">
+                    <p>Phát triển một hệ thống quản lý thư viện đơn giản, cho phép người dùng tìm kiếm sách, quản lý mượn/trả. Công nghệ chính: Python (Flask) và SQLite. Đảm nhận cả frontend và backend.</p>
+                    <a href="javascript:alert('Xin lỗi, chúng tôi chưa có bản demo cho dự án này.');" class="cta-button" style="background-color: var(--lotus-green-medium); color: white; padding: 10px 20px; font-size: 0.95rem;">Xem Demo</a>
+                </div>
+                <!-- Dự Án 2 --><div class="card horizontal-img animate-on-scroll">
+                    <h3>Ứng Dụng Đặt Hàng Cafe (Mobile-First)</h3>
+                    <img src="image/duan2.jpg" alt="Ảnh dự án 2">
+                    <p>Thiết kế và phát triển giao diện ứng dụng đặt hàng cafe thân thiện với thiết bị di động, tập trung vào trải nghiệm người dùng mượt mà và trực quan. Sử dụng HTML, CSS (Flexbox/Grid) và JavaScript.</p>
+                    <a href="javascript:alert('Xin lỗi, chúng tôi chưa có bản demo cho dự án này.');" class="cta-button" style="background-color: var(--lotus-green-medium); color: white; padding: 10px 20px; font-size: 0.95rem;">Xem Demo</a>
+                </div>
+                <!-- Dự Án 3 --><div class="card vertical-img animate-on-scroll">
+                    <h3>Trang Web Cá Nhân (Portfolio này)</h3>
+                    <img src="image/duan3.jpg" alt="Ảnh dự án 3">
+                    <p>Thiết kế và xây dựng portfolio cá nhân hiện đại và chuyên nghiệp, sử dụng HTML5, CSS3 và Responsive Design để tương thích trên mọi thiết bị, thể hiện các kỹ năng phát triển web của tôi.</p>
+                    <a href="javascript:alert('Xin lỗi, chúng tôi chưa có bản demo cho dự án này.');" class="cta-button" style="background-color: var(--lotus-green-medium); color: white; padding: 10px 20px; font-size: 0.95rem;">Xem Demo</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phần 5: Thành Tích --><section id="achievements">
+            <h2 class="animate-on-scroll">Thành Tích</h2>
+            <div class="card-container">
+                <div class="card animate-on-scroll" style="width: 100%; max-width: 600px; text-align: center;">
+                    <h3>Giấy Khen/Thành Tích Nổi Bật</h3>
+                    <img src="image/giaykhen.jpg" alt="Ảnh giấy khen thành tích" style="width: 100%; height: auto; object-fit: contain; border-radius: 8px; margin-top: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <p style="margin-top: 15px; text-align: center;">[Mô tả ngắn về thành tích này, ví dụ: "Giấy khen học tập xuất sắc năm học 202X-202Y." ]</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phần 6: Liên Hệ --><section id="contact">
+            <h2 class="animate-on-scroll">Liên Hệ</h2>
+            <p class="animate-on-scroll" style="transition-delay: 0.1s;">Tôi luôn sẵn sàng kết nối. Đừng ngần ngại liên hệ với tôi!</p>
+            <div class="contact-info animate-on-scroll" style="transition-delay: 0.2s;">
+                <!-- Mục Email --><div class="contact-item">
+                    <!-- Icon Email --><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <!-- Thay thế bằng email của bạn --><a href="mailto:24050113@student.bdu.edu.vn">24050113@student.bdu.edu.vn</a>
+                </div>
+                <!-- Mục Điện thoại --><div class="contact-item">
+                    <!-- Icon Điện thoại --><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.45 2.18-.34 4.29-2.32 6.26l-1.92 1.92a2.23 2.23 0 0 0 .36 3.59l3.59 3.59a2.23 2.23 0 0 0 3.59.36l1.92-1.92c1.97-1.98 4.08-2.81 6.26-2.32a2 2 0 0 1 1.72 2v3z"></path></svg>
+                    <!-- Thay thế bằng SĐT của bạn --><span>0968206484</span>
+                </div>
+                <!-- Mục Địa chỉ --><div class="contact-item">
+                    <!-- Icon Home/Map Pin --><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <span>40/1C Đồng An 2, Bình Hoà, Tp Thuận An, Bình Dương</span>
+                </div>
+                <!-- Mục GitHub --><div class="contact-item">
+                    <!-- Icon GitHub --><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 3c0-.99-.9-1.93-1.4-.41-.52 1.4-1.19 1.4-1.4 1.4H15c-.21 0-.88 0-1.4-1.4-.5-.52-1.4-.41-1.4-.41A5.07 5.07 0 0 0 9 3c0 .99-.9-1.93-1.4-.41C7.08 3.82 6.44 4.77 6.44 4.77A5.44 5.44 0 0 0 2 12.01a5.44 5.44 0 0 0 .94 2.61c-2 1.5-2 5.5-7 3"></path></svg>
+                    <!-- Thay thế bằng link GitHub của bạn --><a href="https://github.com/your-github-profile" target="_blank">github.com/thienphu</a>
+                </div>
+                <!-- MỤC MỚI: FACEBOOK -->
+                <div class="contact-item">
+                    <i class="fab fa-facebook"></i>
+                    <a href="https://facebook.com/pham.quang.thien.phu" target="_blank">pham.quang.thien.phu</a>
+                </div>
+                <!-- MỤC MỚI: ZALO (Bấm vào sẽ mở ảnh mazalo.jpg) -->
+                <div class="contact-item">
+                    <i class="fas fa-qrcode"></i>
+                    <a href="image/mazalo.jpg" target="_blank">Zalo (Quét mã QR)</a>
+                </div>
+                <!-- MỤC MỚI: INSTAGRAM -->
+                <div class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <a href="https://www.instagram.com/thienphu" target="_blank">@thien phu</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Chân trang --><footer>
+        <p class="animate-on-scroll">&copy; 2025 Phạm Quang Thiên Phú. Thiết kế với cảm hứng từ Hoa Sen.</p>
+    </footer>
+
+    <!-- === SCRIPT MỚI: KÍCH HOẠT HIỆU ỨNG KHI CUỘN === -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null, // Sử dụng viewport làm root
+                rootMargin: "0px",
+                threshold: 0.1 // Kích hoạt khi 10% phần tử hiển thị
+            };
+
+            const observerCallback = (entries, observer) => {
+                entries.forEach(entry => {
+                    // Khi phần tử lọt vào viewport
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        // Ngừng theo dõi sau khi đã hiển thị
+                        observer.unobserve(entry.target);
+                    }
+                });
+            };
+
+            const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+            // Lấy tất cả các phần tử có class 'animate-on-scroll' và theo dõi chúng
+            const elementsToAnimate = document.querySelectorAll(".animate-on-scroll");
+            elementsToAnimate.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+
+</body>
+</html>
+
+
